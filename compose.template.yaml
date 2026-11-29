@@ -11,7 +11,7 @@ services:
     volumes:
       - fake_volume:/fake-volume/
     networks:
-      homelab-net # default network that all homelab services should exist on, add additional networks if needed
+      - homelab-net # default network that all homelab services should exist on, add additional networks if needed
 
 volumes:
   fake_volume:

@@ -4,11 +4,9 @@
 | - | - | - |
 | `portainer` | `3000` | Portainer UI |
 | `vaultwarden` | `3001` | Vaultwarden UI |
-| `bin-it` | `3002` | App |
+| `navidrome` | `3002` | Navidrome UI |
+| `bin-it` | `3003` | App |
 | `bin-it-mongo` | `27017` | MongoDB (database) |
-| `bin-it-mongo-express` | `3003` | MongoDB UI |
-| `navidrome` | `3004` | Navidrome UI |
+| `bin-it-mongo-express` | `3004` | MongoDB UI |
 | `ntfy` | `3005` | ntfy UI |
-| `ollama` | `11434` | App |
-| `open-webui` | `3006` | Ollama UI |
-
+| `Linkwarden` | `3006` | Linkwarden UI |

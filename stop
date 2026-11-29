@@ -10,11 +10,10 @@ show_services() {
   echo
   echo "bin-it"
   echo "cloudflared"
+  echo "linkwarden"
   echo "navidrome"
-  echo "nextcloud"
   echo "ntfy"
   echo "portainer"
-  echo "ollama"
   echo "vaultwarden"
   echo "all"
 
@@ -36,17 +35,14 @@ for arg in "$@"; do
   cloudflared)
     FILES+=("-f" "compose.cloudflared.yaml")
     ;;
+  linkwarden)
+    FILES+=("-f" "compose.linkwarden.yaml")
+    ;;
   navidrome)
     FILES+=("-f" "compose.navidrome.yaml")
     ;;
-  nextcloud)
-    FILES+=("-f" "compose.nextcloud.yaml")
-    ;;
   ntfy)
     FILES+=("-f" "compose.ntfy.yaml")
-    ;;
-  ollama)
-    FILES+=("-f" "compose.ollama.yaml")
     ;;
   portainer)
     FILES+=("-f" "compose.portainer.yaml")
@@ -55,7 +51,7 @@ for arg in "$@"; do
     FILES+=("-f" "compose.vaultwarden.yaml")
     ;;
   all)
-    FILES+=("-f" "compose.bin-it.yaml" "-f" "compose.cloudflared.yaml" "-f" "compose.navidrome.yaml" "-f" "compose.nextcloud.yaml" "-f" "compose.ntfy.yaml" "-f" "compose.ollama.yaml" "-f" "compose.portainer.yaml" "-f" "compose.vaultwarden.yaml")
+    FILES+=("-f" "compose.bin-it.yaml" "-f" "compose.cloudflared.yaml" "-f" "compose.linkwarden.yaml" "-f" "compose.navidrome.yaml" "-f" "compose.ntfy.yaml" "-f" "compose.portainer.yaml" "-f" "compose.vaultwarden.yaml")
     ;;
   -v|--volumes)
     REMOVE_VOLUMES=true

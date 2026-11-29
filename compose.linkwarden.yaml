@@ -1,0 +1,51 @@
+services:
+  linkwarden:
+    image: ghcr.io/linkwarden/linkwarden:latest
+    container_name: homelab-linkwarden
+    restart: always
+    ports:
+      - 3006:3000
+    environment:
+      # TODO: temporary defaults - replace with real values in .env
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost:3006/api/v1/auth}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-temp-nextauth-secret-change-me}
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:-temp-meili-master-key-change-me}
+      MEILI_HOST: ${MEILI_HOST:-http://meilisearch:7700}
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-temp-postgres-password}@postgres:5432/postgres
+    volumes:
+      - linkwarden-data:/data/data
+    depends_on:
+      - postgres
+      - meilisearch
+    networks:
+      - homelab-net
+  
+  postgres:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-temp-postgres-password}
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    networks:
+      - homelab-net
+
+  meilisearch:
+    image: getmeili/meilisearch:v1.13.3
+    restart: always
+    environment:
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:-temp-meili-master-key-change-me}
+    volumes:
+      - meili-data:/meili_data
+    networks:
+      - homelab-net
+
+volumes:
+  linkwarden-data:
+  pg-data:
+  meili-data:
+
+networks:
+  homelab-net:
+    driver: bridge
+    name: homelab-net
